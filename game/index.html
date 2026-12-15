@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2724%27 cy=%2732%27 r=%2720%27 fill=%27%23f2b33d%27/%3E%3Ccircle cx=%2742%27 cy=%2732%27 r=%2720%27 fill=%27%231b8a7a%27 fill-opacity=%270.85%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="dot a"></span><span class="dot b"></span></div>
+      <div>
+        <h1>Twinlight Atelier</h1>
+        <p>Two paintings. A handful of quiet lies. Find every difference.</p>
+      </div>
+    </div>
+    <div id="hud" aria-live="polite">
+      <div class="hud-box"><span class="hud-label">Scene</span><strong id="hud-scene">1 / 6</strong></div>
+      <div class="hud-box accent"><span class="hud-label">Differences left</span><strong id="hud-left">7</strong></div>
+      <div class="hud-box"><span class="hud-label">Time</span><strong id="hud-time">2:30</strong></div>
+      <div class="hud-box"><span class="hud-label">Score</span><strong id="hud-score">0</strong></div>
+      <div class="hud-box"><span class="hud-label">Streak</span><strong id="hud-streak">×1</strong></div>
+    </div>
+  </header>
+
+  <div id="scene-bar">
+    <div>
+      <h2 id="scene-title">Harbor Dawn</h2>
+      <p id="scene-sub">The lighthouse keeper swears nothing changed overnight.</p>
+    </div>
+    <div id="found-pips" aria-label="Differences found"></div>
+    <div class="scene-actions">
+      <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart scene</button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </div>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-note">click either painting</span></figcaption>
+      <div class="canvas-frame"><canvas id="cv-left" width="800" height="600" aria-label="Original painting. Click where it differs from its twin."></canvas></div>
+    </figure>
+    <div id="vs" aria-hidden="true">vs</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag twin">Twin</span><span class="panel-note">markers appear on both</span></figcaption>
+      <div class="canvas-frame"><canvas id="cv-right" width="800" height="600" aria-label="Twin painting with subtle differences. Click each difference."></canvas></div>
+    </figure>
+
+    <div id="overlay" hidden>
+      <div class="card">
+        <p class="card-kicker" id="card-kicker">Scene complete</p>
+        <h2 id="card-title">Every lie found</h2>
+        <div id="card-stars" aria-label="Stars earned">★★★</div>
+        <p id="card-body"></p>
+        <div id="card-stats"></div>
+        <div class="card-actions">
+          <button id="btn-next" type="button" class="primary">Next scene</button>
+          <button id="btn-replay" type="button">Replay scene</button>
+          <button id="btn-menu" type="button">All scenes</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="menu" hidden>
+      <div class="menu-inner">
+        <p class="card-kicker">The atelier wall</p>
+        <h2>Choose a pair of paintings</h2>
+        <p class="menu-sub">Six hand-painted scenes, seven to eleven differences each. Wrong guesses cost five seconds.
+          A hint rings one unfound difference. Finish fast, keep your streak, earn three stars.</p>
+        <div id="menu-grid"></div>
+        <p class="menu-keys">Mouse: click a difference on either painting &nbsp;·&nbsp; Keyboard: arrows / WASD move the loupe,
+          Enter marks, Tab switches painting, H hint, P pause, R restart</p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="bottombar">
+    <p id="message" role="status" aria-live="polite">Study both paintings, then click a spot that differs.</p>
+    <nav id="level-nav" aria-label="Scenes"></nav>
+    <p class="keys">Arrows/WASD loupe · Enter mark · H hint · P pause</p>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
